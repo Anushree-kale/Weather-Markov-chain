@@ -117,3 +117,5 @@ Three views off the left rail:
 No auth, rate limiting, Docker or scheduled retraining — the dataset is a static archive and
 retraining is `POST /api/data/reload` followed by a train call. Add them if this ever runs
 somewhere public or ingests a live feed.
+
+and thats it 
