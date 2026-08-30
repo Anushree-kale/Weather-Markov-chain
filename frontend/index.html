@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markov Weather — Forecast Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="frame" id="frame">
+  <div class="sky" id="sky"></div>
+
+  <aside class="rail">
+    <div class="logo" title="Markov Weather">
+      <svg viewBox="0 0 24 24"><path d="M3 9c3-2 6 2 9 0s6-2 9 0M3 13c3-2 6 2 9 0s6-2 9 0M3 17c3-2 6 2 9 0s6-2 9 0"/></svg>
+    </div>
+    <nav id="nav">
+      <button data-view="forecast" class="on" title="Forecast">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      </button>
+      <button data-view="analytics" title="Model &amp; evaluation">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      </button>
+      <button data-view="data" title="Records">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+      </button>
+    </nav>
+    <button id="reload" class="foot" title="Reload source data">
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+    </button>
+  </aside>
+
+  <main class="stage">
+    <header class="top">
+      <div>
+        <p class="hi">Welcome</p>
+        <p class="who">Markov Weather Lab</p>
+      </div>
+      <div class="tools">
+        <label class="pick"><span>City</span><select id="city"></select></label>
+        <label class="pick"><span>Season</span><select id="season"></select></label>
+        <label class="pick"><span>Order</span><select id="order">
+          <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+        </select></label>
+        <div class="avatar" id="avatar" title="Data status">IN</div>
+      </div>
+    </header>
+
+    <div class="body">
+      <!-- ---------------- forecast ---------------- -->
+      <section class="view on" id="v-forecast">
+        <div class="hero">
+          <span class="pill" id="pill">Weather Forecast</span>
+          <h1 id="headline">—</h1>
+          <p class="lede" id="lede"></p>
+        </div>
+
+        <div class="strip">
+          <div class="strip-row" id="strip"></div>
+          <svg class="wave" id="wave" viewBox="0 0 1000 120" preserveAspectRatio="none"></svg>
+          <div class="strip-row days" id="days"></div>
+        </div>
+      </section>
+
+      <!-- ---------------- analytics ---------------- -->
+      <section class="view" id="v-analytics">
+        <div class="cards">
+          <article class="glass wide">
+            <h2>Transition matrix <small id="m-meta"></small></h2>
+            <div id="matrix" class="scroll"></div>
+          </article>
+          <article class="glass">
+            <h2>Stationary distribution</h2>
+            <p class="note">Long-run share of each state for this slice.</p>
+            <div id="steady"></div>
+          </article>
+          <article class="glass">
+            <h2>Confusion matrix <small>held-out</small></h2>
+            <div id="confusion"></div>
+          </article>
+          <article class="glass wide">
+            <h2>Model comparison <small id="cmp-meta"></small></h2>
+            <div id="compare" class="scroll"></div>
+          </article>
+          <article class="glass wide">
+            <h2>Per-class metrics</h2>
+            <div id="perclass" class="scroll"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------------- data ---------------- -->
+      <section class="view" id="v-data">
+        <div class="cards">
+          <article class="glass wide">
+            <h2>Recent state sequence <small id="seq-meta"></small></h2>
+            <div id="sequence" class="seq"></div>
+          </article>
+          <article class="glass wide">
+            <h2>Records <small id="rec-meta"></small></h2>
+            <div id="records" class="scroll"></div>
+          </article>
+          <article class="glass wide">
+            <h2>Prediction log <small>served predictions, newest first</small></h2>
+            <div id="plog" class="scroll"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="side" id="side"></aside>
+  <p class="toast" id="toast"></p>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
